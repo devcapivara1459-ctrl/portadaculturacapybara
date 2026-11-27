@@ -44,6 +44,8 @@
     .cycle-edital-no-link{grid-template-columns:115px 1fr auto}
     .cycle-pending{font-size:11px;color:#8b6471}
     @media(max-width:600px){.cycle-edital,.cycle-edital-no-link{grid-template-columns:1fr auto;gap:4px 10px}.cycle-number{grid-column:1}.cycle-name{grid-column:1/-1}.cycle-open,.cycle-pending{grid-column:2;grid-row:1}}
+    #specific-edital-field{display:grid}
+    #specific-edital-field.page-hidden{display:none!important}
   </style>
 </head>
 <body>
@@ -81,51 +83,15 @@
       <div><h1 class="page-title">Prestação de Contas</h1><p class="page-subtitle">Preencha os dados e reúna os documentos para análise.</p></div>
       <div><span class="status-pill" id="account-status">Rascunho</span></div>
     </div>
-        <div class="cycle-switch" role="tablist" aria-label="Editais disponíveis">
-      <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle="1">PNAB Ciclo 1</button>
-      <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle="2">PNAB Ciclo 2</button>
-      <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle="3">Lei Paulo Gustavo</button>
-    </div>
-    <section class="panel cycle-panel" id="cycle-picker">
-      <h2>Selecione o edital</h2>
-      <p class="panel-intro">Escolha uma das opções acima para visualizar os editais disponíveis.</p>
-    </section>
-    <section class="panel cycle-panel page-hidden" id="pnab-cycle-2" aria-labelledby="cycle-2-title">
-      <h2 id="cycle-2-title">Editais da PNAB · Ciclo 2</h2>
-      <p class="panel-intro">Selecione um edital para abrir a publicação oficial.</p>
-      <div class="cycle-edital-list">
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/?page_id=4024&preview=true" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 001/2026</span><span class="cycle-name">AUDIOVISUAL</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-002-2026-musica" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 002/2026</span><span class="cycle-name">MÚSICA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-003-literatura" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 003/2026</span><span class="cycle-name">LITERATURA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-004-artes-visuais" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 004/2026</span><span class="cycle-name">ARTES VISUAIS</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-005-2026-danca" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 005/2026</span><span class="cycle-name">DANÇA PNAB MANAUS</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-006-2026-cultura-etnica" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 006/2026</span><span class="cycle-name">CULTURA ÉTNICA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-007-2026-cultura-afro-brasileira" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 007/2026</span><span class="cycle-name">CULTURA AFRO-BRASILEIRA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-008-2026-cultura-popular" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 008/2026</span><span class="cycle-name">CULTURA POPULAR</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-009-2026-economia-criativa" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 009/2026</span><span class="cycle-name">ECONOMIA CRIATIVA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-010-2026-teatro" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 010/2026</span><span class="cycle-name">TEATRO</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-011-2026-circo" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 011/2026</span><span class="cycle-name">CIRCO</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-012-2026-lgbtquiapn" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 012/2026</span><span class="cycle-name">LGBTQUIAPN+</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-013-2026-hip-hop" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 013/2026</span><span class="cycle-name">HIP-HOP</span><span class="cycle-open" aria-hidden="true">↗</span></a>
-        <div class="cycle-edital cycle-edital-no-link"><span class="cycle-number">EDITAL 014/2026</span><span class="cycle-name">CONVOCAÇÃO DE ESPAÇOS CULTURAIS PARA RECEBIMENTO DE SUBSÍDIO E MANUTENÇÃO CULTURAL</span><span class="cycle-pending">Link não informado</span></div>
-      </div>
-    </section>
-    <section class="panel cycle-panel page-hidden" id="pnab-cycle-3" aria-labelledby="cycle-3-title">
-      <h2 id="cycle-3-title">Lei Paulo Gustavo</h2>
-      <p class="panel-intro">Editais Manaus Identidade Cultural.</p>
-      <div class="cycle-edital-list">
-        <div class="cycle-edital cycle-edital-no-link"><span class="cycle-number">AUDIOVISUAL</span><span class="cycle-name">Manaus Identidade Cultural – Audiovisual</span><span class="cycle-pending">Link não informado</span></div>
-        <div class="cycle-edital cycle-edital-no-link"><span class="cycle-number">DEMAIS LINGUAGENS</span><span class="cycle-name">Manaus Identidade Cultural – Demais Linguagens</span><span class="cycle-pending">Link não informado</span></div>
-      </div>
-    </section>
-    <div id="account-feedback" class="feedback" role="status"></div>
+        <div id="account-feedback" class="feedback" role="status"></div>
     <form id="account-form">
       <div class="form-layout">
         <div>
           <section class="panel">
             <h2>Identificação da prestação</h2><p class="panel-intro">Informe o edital e o período correspondente à execução do projeto.</p>
             <div class="field-grid">
-              <div class="field full"><label for="account-edital">Edital</label><select id="account-edital" required><option value="">Selecione o edital</option><option>Edital PNAB – Ciclo 1</option><option>Edital PNAB – Ciclo 2</option><option>Edital Municipal de Cultura</option><option>Outro edital</option></select></div>
+              <div class="field full"><label for="account-edital">Programa</label><select id="account-edital" required><option value="">Selecione o programa</option><option value="pnab1">PNAB – Ciclo 1</option><option value="pnab2">PNAB – Ciclo 2</option><option value="lpg">Lei Paulo Gustavo</option></select></div>
+              <div class="field full page-hidden" id="specific-edital-field"><label for="specific-edital">Edital</label><select id="specific-edital" required disabled><option value="">Escolha primeiro o programa</option></select></div>
               <div class="field"><label for="period-start">Início da execução</label><input id="period-start" type="date" required></div>
               <div class="field"><label for="period-end">Fim da execução</label><input id="period-end" type="date" required></div>
               <div class="field full"><label for="project-name">Nome do projeto</label><input id="project-name" type="text" placeholder="Ex.: Cultura e memória no bairro" required></div>
@@ -159,6 +125,15 @@
   <button class="assist" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.5"/><path d="M5 8h14M12 8v4m0 0-4 8m4-8 4 8M8 8l1 5m7-5-1 5"/></svg></button>
   <script>
     document.querySelectorAll('.cycle-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.cycle-tab').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});document.getElementById('cycle-picker').classList.add('page-hidden');document.querySelectorAll('[id^="pnab-cycle-"]').forEach(panel=>panel.classList.toggle('page-hidden',panel.id!=='pnab-cycle-'+tab.dataset.cycle))}));
+    const programSelect=document.getElementById('account-edital');
+    const specificField=document.getElementById('specific-edital-field');
+    const specificSelect=document.getElementById('specific-edital');
+    const editalOptions={
+      pnab1:["002/2024 – Edital Macro (Produção, Capacitação e Bolsas)","003/2024 – LGBTQIAPN+","004/2024 – Hip-Hop","006/2024 – Projetos Continuados de Pontos de Cultura","007/2024 – Subsídios e Manutenção de Ambientes Culturais","008/2024 – Áreas Periféricas, Ribeirinhas e Povos Tradicionais","009/2024 – Festivais Culturais"],
+      pnab2:["001/2026 – Audiovisual","002/2026 – Música","003/2026 – Literatura","004/2026 – Artes Visuais","005/2026 – Dança PNAB Manaus","006/2026 – Cultura Étnica","007/2026 – Cultura Afro-Brasileira","008/2026 – Cultura Popular","009/2026 – Economia Criativa","010/2026 – Teatro","011/2026 – Circo","012/2026 – LGBTQUIAPN+","013/2026 – Hip-Hop","014/2026 – Convocação de espaços culturais para recebimento de subsídio e manutenção cultural"],
+      lpg:["Manaus Identidade Cultural – Audiovisual","Manaus Identidade Cultural – Demais Linguagens"]
+    };
+    programSelect.addEventListener('change',()=>{const options=editalOptions[programSelect.value]||[];specificSelect.replaceChildren(new Option(options.length?'Selecione o edital':'Escolha primeiro o programa',''));options.forEach(label=>specificSelect.add(new Option(label,label)));specificSelect.disabled=!options.length;specificField.classList.toggle('page-hidden',!options.length)});
     const dashboard=document.getElementById('dashboard');
     const accountPage=document.getElementById('prestacao-page');
     const accountForm=document.getElementById('account-form');
