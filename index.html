@@ -32,6 +32,18 @@
     .pnab-form-link{display:inline-block;margin-top:16px;color:var(--green);font-weight:650}
     #account-form{scroll-margin-top:84px}
     @media(max-width:560px){.pnab-summary{grid-template-columns:1fr}.pnab-summary div{display:flex;justify-content:space-between;align-items:center}}
+    .cycle-switch{display:flex;gap:8px;margin-bottom:16px}
+    .cycle-tab{border:1px solid var(--line);background:white;border-radius:8px;padding:10px 16px;color:#506078;font:600 13px inherit;cursor:pointer}
+    .cycle-tab.active{background:var(--green);border-color:var(--green);color:white}
+    .cycle-edital-list{display:grid;gap:9px}
+    .cycle-edital{display:grid;grid-template-columns:115px 1fr 24px;align-items:center;gap:12px;padding:14px 15px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s}
+    .cycle-edital:hover{background:#f6faf6;border-color:#b8d3bb}
+    .cycle-number{color:var(--green);font-size:12px;font-weight:700;white-space:nowrap}
+    .cycle-name{font-size:13px;font-weight:550}
+    .cycle-open{color:var(--green);font-size:18px;text-align:right}
+    .cycle-edital-no-link{grid-template-columns:115px 1fr auto}
+    .cycle-pending{font-size:11px;color:#8b6471}
+    @media(max-width:600px){.cycle-edital,.cycle-edital-no-link{grid-template-columns:1fr auto;gap:4px 10px}.cycle-number{grid-column:1}.cycle-name{grid-column:1/-1}.cycle-open,.cycle-pending{grid-column:2;grid-row:1}}
   </style>
 </head>
 <body>
@@ -69,7 +81,11 @@
       <div><h1 class="page-title">Prestação de Contas</h1><p class="page-subtitle">Preencha os dados e reúna os documentos para análise.</p></div>
       <div><span class="status-pill" id="account-status">Rascunho</span></div>
     </div>
-    <section class="panel pnab-report" aria-labelledby="pnab-title">
+        <div class="cycle-switch" role="tablist" aria-label="Ciclo PNAB">
+      <button type="button" role="tab" aria-selected="true" class="cycle-tab active" data-cycle="1">PNAB Ciclo 1</button>
+      <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle="2">PNAB Ciclo 2</button>
+    </div>
+    <div id="pnab-cycle-1" role="tabpanel"><section class="panel pnab-report" aria-labelledby="pnab-title">
       <h2 id="pnab-title">Acompanhamento da PNAB · Ciclo 1</h2>
       <p class="panel-intro">Dados do quadro de prestação de contas fornecido como referência.</p>
       <dl class="pnab-summary">
@@ -98,6 +114,26 @@
         </table>
       </div>
       <a class="pnab-form-link" href="#account-form">Ir para o formulário de prestação de contas</a>
+    </section></div>
+    <section class="panel cycle-panel page-hidden" id="pnab-cycle-2" aria-labelledby="cycle-2-title">
+      <h2 id="cycle-2-title">Editais da PNAB · Ciclo 2</h2>
+      <p class="panel-intro">Selecione um edital para abrir a publicação oficial.</p>
+      <div class="cycle-edital-list">
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/?page_id=4024&preview=true" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 001/2026</span><span class="cycle-name">AUDIOVISUAL</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-002-2026-musica" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 002/2026</span><span class="cycle-name">MÚSICA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-003-literatura" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 003/2026</span><span class="cycle-name">LITERATURA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-004-artes-visuais" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 004/2026</span><span class="cycle-name">ARTES VISUAIS</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-005-2026-danca" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 005/2026</span><span class="cycle-name">DANÇA PNAB MANAUS</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-006-2026-cultura-etnica" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 006/2026</span><span class="cycle-name">CULTURA ÉTNICA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-007-2026-cultura-afro-brasileira" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 007/2026</span><span class="cycle-name">CULTURA AFRO-BRASILEIRA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-008-2026-cultura-popular" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 008/2026</span><span class="cycle-name">CULTURA POPULAR</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-009-2026-economia-criativa" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 009/2026</span><span class="cycle-name">ECONOMIA CRIATIVA</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-010-2026-teatro" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 010/2026</span><span class="cycle-name">TEATRO</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-011-2026-circo" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 011/2026</span><span class="cycle-name">CIRCO</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-012-2026-lgbtquiapn" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 012/2026</span><span class="cycle-name">LGBTQUIAPN+</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <a class="cycle-edital" href="https://concultura.manaus.am.gov.br/edital-013-2026-hip-hop" target="_blank" rel="noopener noreferrer"><span class="cycle-number">EDITAL 013/2026</span><span class="cycle-name">HIP-HOP</span><span class="cycle-open" aria-hidden="true">↗</span></a>
+        <div class="cycle-edital cycle-edital-no-link"><span class="cycle-number">EDITAL 014/2026</span><span class="cycle-name">CONVOCAÇÃO DE ESPAÇOS CULTURAIS PARA RECEBIMENTO DE SUBSÍDIO E MANUTENÇÃO CULTURAL</span><span class="cycle-pending">Link não informado</span></div>
+      </div>
     </section>
     <div id="account-feedback" class="feedback" role="status"></div>
     <form id="account-form">
@@ -139,6 +175,7 @@
   </main>
   <button class="assist" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.5"/><path d="M5 8h14M12 8v4m0 0-4 8m4-8 4 8M8 8l1 5m7-5-1 5"/></svg></button>
   <script>
+    document.querySelectorAll('.cycle-tab').forEach(tab=>tab.addEventListener('click',()=>{const second=tab.dataset.cycle==='2';document.querySelectorAll('.cycle-tab').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});document.getElementById('pnab-cycle-1').classList.toggle('page-hidden',second);document.getElementById('pnab-cycle-2').classList.toggle('page-hidden',!second)}));
     const dashboard=document.getElementById('dashboard');
     const accountPage=document.getElementById('prestacao-page');
     const accountForm=document.getElementById('account-form');
