@@ -85,17 +85,25 @@
     </div>
         <div id="account-feedback" class="feedback" role="status"></div>
     <form id="account-form">
-      <div class="form-layout">
-        <div>
-          <section class="panel">
-            <h2>Identificação da prestação</h2><p class="panel-intro">Informe o edital e o período correspondente à execução do projeto.</p>
+                <section class="panel">
+            <h2>Edital</h2><p class="panel-intro">Escolha o programa e depois o edital relacionado à prestação.</p>
             <div class="field-grid">
               <div class="field full"><label for="account-edital">Programa</label><select id="account-edital" required><option value="">Selecione o programa</option><option value="pnab1">PNAB – Ciclo 1</option><option value="pnab2">PNAB – Ciclo 2</option><option value="lpg">Lei Paulo Gustavo</option></select></div>
               <div class="field full page-hidden" id="specific-edital-field"><label for="specific-edital">Edital</label><select id="specific-edital" required disabled><option value="">Escolha primeiro o programa</option></select></div>
-              <div class="field"><label for="period-start">Início da execução</label><input id="period-start" type="date" required></div>
-              <div class="field"><label for="period-end">Fim da execução</label><input id="period-end" type="date" required></div>
-              <div class="field full"><label for="project-name">Nome do projeto</label><input id="project-name" type="text" placeholder="Ex.: Cultura e memória no bairro" required></div>
-              <div class="field full"><label for="account-description">Resumo da execução</label><textarea id="account-description" placeholder="Descreva brevemente as atividades realizadas e os resultados alcançados." required></textarea></div>
+            </div>
+          </section>
+<div class="form-layout">
+        <div>
+          <section class="panel">
+            <h2>Identificação da prestação</h2>
+            <p class="panel-intro">Informe se a inscrição será feita por pessoa física ou pessoa jurídica.</p>
+            <div class="field-grid">
+              <div class="field full"><label for="person-type">Tipo de pessoa</label><select id="person-type" name="person-type" required><option value="">Selecione</option><option value="fisica">Pessoa física</option><option value="juridica">Pessoa jurídica</option></select></div>
+              <div class="field full page-hidden" id="individual-fields"><label for="person-name">Nome completo</label><input id="person-name" name="person-name" type="text" autocomplete="name" placeholder="Nome completo"></div>
+              <div class="field full page-hidden" id="cpf-field"><label for="person-cpf">CPF</label><input id="person-cpf" name="person-cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"></div>
+              <div class="field full page-hidden" id="company-fields"><label for="company-name">Razão social</label><input id="company-name" name="company-name" type="text" placeholder="Razão social"></div>
+              <div class="field full page-hidden" id="cnpj-field"><label for="company-cnpj">CNPJ</label><input id="company-cnpj" name="company-cnpj" type="text" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18"></div>
+              <div class="field full page-hidden" id="project-field"><label for="project-name">Projeto</label><input id="project-name" name="project-name" type="text" placeholder="Nome do projeto"></div>
             </div>
           </section>
           <section class="panel">
@@ -125,6 +133,12 @@
   <button class="assist" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.5"/><path d="M5 8h14M12 8v4m0 0-4 8m4-8 4 8M8 8l1 5m7-5-1 5"/></svg></button>
   <script>
     document.querySelectorAll('.cycle-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.cycle-tab').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});document.getElementById('cycle-picker').classList.add('page-hidden');document.querySelectorAll('[id^="pnab-cycle-"]').forEach(panel=>panel.classList.toggle('page-hidden',panel.id!=='pnab-cycle-'+tab.dataset.cycle))}));
+    const personType=document.getElementById('person-type');
+    const identityFields={fisica:['individual-fields','cpf-field','project-field'],juridica:['company-fields','cnpj-field','project-field']};
+    function updateIdentityFields(){const fields=identityFields[personType.value]||[];document.querySelectorAll('#individual-fields,#cpf-field,#company-fields,#cnpj-field,#project-field').forEach(field=>field.classList.toggle('page-hidden',!fields.includes(field.id)));document.querySelectorAll('#individual-fields input,#cpf-field input,#company-fields input,#cnpj-field input,#project-field input').forEach(input=>{input.required=fields.some(id=>document.getElementById(id)?.contains(input))})}
+    personType.addEventListener('change',updateIdentityFields);
+    document.getElementById('person-cpf').addEventListener('input',event=>{const digits=event.target.value.replace(/\\D/g,'').slice(0,11);event.target.value=digits.replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d{1,2})$/,'$1-$2')});
+    document.getElementById('company-cnpj').addEventListener('input',event=>{const digits=event.target.value.replace(/\\D/g,'').slice(0,14);event.target.value=digits.replace(/(\\d{2})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1/$2').replace(/(\\d{4})(\\d{1,2})$/,'$1-$2')});
     const programSelect=document.getElementById('account-edital');
     const specificField=document.getElementById('specific-edital-field');
     const specificSelect=document.getElementById('specific-edital');
