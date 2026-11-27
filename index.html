@@ -16,6 +16,22 @@
     .page-hidden{display:none!important}.page-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.back-btn,.primary-btn,.secondary-btn{border:0;border-radius:8px;padding:10px 15px;font:600 13px inherit;cursor:pointer}.back-btn,.secondary-btn{background:#fff;border:1px solid var(--line);color:#334155}.primary-btn{background:var(--green);color:white}.primary-btn:hover{background:#1c5725}.page-title{margin:0;font-size:26px;letter-spacing:-.4px}.page-subtitle{color:#64748b;margin:5px 0 0}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:650;background:#fff7e6;color:#9a6700}.status-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#e5a300}.status-pill.sent{background:#e9f8ef;color:#16703b}.status-pill.sent:before{background:#169447}.form-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 2px 3px rgba(20,31,50,.04);margin-bottom:18px}.panel h2{font-size:16px;margin:0 0 5px}.panel-intro{font-size:12px;color:#64748b;margin:0 0 19px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label,.doc-title{font-size:12px;font-weight:650;color:#334155}.field input,.field select,.field textarea{width:100%;border:1px solid #d8dee7;border-radius:7px;background:#fff;padding:10px 11px;font:13px inherit;color:#172033}.field textarea{min-height:96px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #dcebdc;border-color:#66936c}.doc-list{display:grid;gap:11px}.doc-row{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid #e7ebf0;border-radius:8px}.doc-row input[type=checkbox]{margin:2px 0;accent-color:var(--green)}.doc-row label{cursor:pointer}.doc-row small{display:block;color:#64748b;font-size:11px;margin-top:2px}.doc-row input[type=file]{grid-column:2;font-size:11px;color:#64748b;max-width:100%}.doc-name{font-size:11px;color:#23804b}.summary-list{display:grid;gap:12px}.summary-item{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#64748b}.summary-item strong{color:#243248}.help-box{padding:13px;border-radius:8px;background:#f4f8f4;color:#45614a;font-size:12px;line-height:1.6}.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.feedback{display:none;padding:12px 14px;border-radius:8px;margin:0 0 16px;font-size:13px}.feedback.show{display:block;background:#edf8f0;color:#176b38;border:1px solid #c6e8d0}.feedback.error{background:#fff2f0;color:#a33b2d;border-color:#f2cbc5}@media(max-width:780px){.form-layout{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.form-actions{flex-wrap:wrap}}
     @media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.content{max-width:760px}}
     @media(max-width:600px){.topbar{height:58px;padding-right:14px}.brand{height:58px}.account{font-size:11px;gap:8px}.avatar{width:30px;height:30px}.sidebar{top:58px;width:56px}.nav a{width:36px}main{margin-left:56px;padding:78px 16px 36px}.welcome{height:auto;min-height:145px;padding:24px 22px}.welcome h1{font-size:24px}.welcome p{font-size:13px}.cards{grid-template-columns:1fr;gap:14px}.card{height:auto;min-height:178px;padding:20px}.iconbox{margin-bottom:13px}.section-title{margin:26px 0 18px}.assist{right:8px;top:auto;bottom:20px}}
+    .pnab-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+    .pnab-summary div{background:#f4f8f4;border-radius:8px;padding:12px}
+    .pnab-summary dt,.pnab-dates{color:var(--muted)}
+    .pnab-summary dd{margin:2px 0 0;color:var(--green);font-size:24px;font-weight:700}
+    .pnab-dates{display:grid;gap:4px;padding-left:20px;margin:0 0 18px}
+    .pnab-table-wrap{overflow-x:auto}
+    .pnab-report table{width:100%;min-width:530px;border-collapse:collapse;font-size:13px}
+    .pnab-report caption{text-align:left;font-weight:650;margin-bottom:8px}
+    .pnab-report th,.pnab-report td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}
+    .pnab-report th:first-child{text-align:left}
+    .pnab-report tbody th{font-weight:500}
+    .pnab-report thead,.pnab-report tfoot{background:#f4f8f4}
+    .pnab-report tfoot{font-weight:700}
+    .pnab-form-link{display:inline-block;margin-top:16px;color:var(--green);font-weight:650}
+    #account-form{scroll-margin-top:84px}
+    @media(max-width:560px){.pnab-summary{grid-template-columns:1fr}.pnab-summary div{display:flex;justify-content:space-between;align-items:center}}
   </style>
 </head>
 <body>
@@ -53,6 +69,36 @@
       <div><h1 class="page-title">Prestação de Contas</h1><p class="page-subtitle">Preencha os dados e reúna os documentos para análise.</p></div>
       <div><span class="status-pill" id="account-status">Rascunho</span></div>
     </div>
+    <section class="panel pnab-report" aria-labelledby="pnab-title">
+      <h2 id="pnab-title">Acompanhamento da PNAB · Ciclo 1</h2>
+      <p class="panel-intro">Dados do quadro de prestação de contas fornecido como referência.</p>
+      <dl class="pnab-summary">
+        <div><dt>Contemplados</dt><dd>302</dd></div>
+        <div><dt>Relatórios entregues</dt><dd>31</dd></div>
+        <div><dt>Sem relatório</dt><dd>271</dd></div>
+      </dl>
+      <ul class="pnab-dates">
+        <li>Prazo final de execução dos projetos <strong><time datetime="2025-12-31">31/12/2025</time></strong></li>
+        <li>Prazo final de entrega do Relatório de Objeto da Execução Cultural <strong><time datetime="2026-06-01">01/06/2026</time></strong></li>
+      </ul>
+      <div class="pnab-table-wrap" tabindex="0" role="region" aria-label="Prestação de contas por edital">
+        <table>
+          <caption>Prestação de contas por edital</caption>
+          <thead><tr><th scope="col">Edital</th><th scope="col">Contemplados</th><th scope="col">Relatórios entregues</th><th scope="col">Sem relatório</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">002/2024 – Edital Macro (Produção, Capacitação e Bolsas)</th><td>172</td><td>7</td><td>165</td></tr>
+            <tr><th scope="row">003/2024 – LGBTQIAPN+</th><td>16</td><td>6</td><td>10</td></tr>
+            <tr><th scope="row">004/2024 – Hip-Hop</th><td>24</td><td>3</td><td>21</td></tr>
+            <tr><th scope="row">006/2024 – Projetos Continuados de Pontos de Cultura</th><td>7</td><td>2</td><td>5</td></tr>
+            <tr><th scope="row">007/2024 – Subsídios e Manutenção de Ambientes Culturais</th><td>31</td><td>6</td><td>25</td></tr>
+            <tr><th scope="row">008/2024 – Áreas Periféricas, Ribeirinhas e Povos Tradicionais</th><td>42</td><td>6</td><td>36</td></tr>
+            <tr><th scope="row">009/2024 – Festivais Culturais</th><td>10</td><td>1</td><td>9</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total geral</th><td>302</td><td>31</td><td>271</td></tr></tfoot>
+        </table>
+      </div>
+      <a class="pnab-form-link" href="#account-form">Ir para o formulário de prestação de contas</a>
+    </section>
     <div id="account-feedback" class="feedback" role="status"></div>
     <form id="account-form">
       <div class="form-layout">
@@ -105,7 +151,7 @@
     function formData(){const data={};accountForm.querySelectorAll('input:not([type=file]),select,textarea').forEach(el=>{data[el.id]=el.type==='checkbox'?el.checked:el.value});return data}
     function saveDraft(show=true){localStorage.setItem(storageKey,JSON.stringify(formData()));document.getElementById('account-status').textContent='Rascunho salvo';document.getElementById('summary-status').textContent='Rascunho salvo';if(show)showFeedback('Rascunho salvo neste navegador. Os arquivos selecionados não ficam armazenados.')}
     function restoreDraft(){try{const data=JSON.parse(localStorage.getItem(storageKey)||'{}');Object.entries(data).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.type==='checkbox'?el.checked=!!value:el.value=value});updateCount()}catch{}}
-    document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();if(link.getAttribute('href')==='#prestacao'){openAccount();return}if(link.getAttribute('href')==='#inicio'){openDashboard();return}const notice=document.getElementById('notice');notice.textContent='Área “'+(link.querySelector('h2')?.textContent||link.getAttribute('aria-label')||'Seção')+'” selecionada. Esta réplica representa a navegação visual do painel.';notice.classList.add('show');document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));if(link.closest('.nav'))link.classList.add('active')}));
+    document.querySelectorAll('.nav a[href^="#"], .cards a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();if(link.getAttribute('href')==='#prestacao'){openAccount();return}if(link.getAttribute('href')==='#inicio'){openDashboard();return}const notice=document.getElementById('notice');notice.textContent='Área “'+(link.querySelector('h2')?.textContent||link.getAttribute('aria-label')||'Seção')+'” selecionada. Esta réplica representa a navegação visual do painel.';notice.classList.add('show');document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));if(link.closest('.nav'))link.classList.add('active')}));
     document.querySelectorAll('.doc-row input[type=checkbox]').forEach(el=>el.addEventListener('change',updateCount));
     document.getElementById('save-draft').addEventListener('click',()=>saveDraft());
     accountForm.addEventListener('submit',event=>{event.preventDefault();if(!accountForm.reportValidity())return;saveDraft(false);document.getElementById('account-status').textContent='Enviado para análise';document.getElementById('account-status').classList.add('sent');document.getElementById('summary-status').textContent='Enviado';showFeedback('Prestação registrada como enviada neste protótipo. A integração para protocolo e transmissão de arquivos ainda precisa ser conectada.');});
