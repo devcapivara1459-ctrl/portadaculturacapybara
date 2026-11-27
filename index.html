@@ -81,41 +81,15 @@
       <div><h1 class="page-title">Prestação de Contas</h1><p class="page-subtitle">Preencha os dados e reúna os documentos para análise.</p></div>
       <div><span class="status-pill" id="account-status">Rascunho</span></div>
     </div>
-        <div class="cycle-switch" role="tablist" aria-label="Ciclo PNAB">
-      <button type="button" role="tab" aria-selected="true" class="cycle-tab active" data-cycle="1">PNAB Ciclo 1</button>
+        <div class="cycle-switch" role="tablist" aria-label="Editais disponíveis">
+      <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle="1">PNAB Ciclo 1</button>
       <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle="2">PNAB Ciclo 2</button>
       <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle="3">Lei Paulo Gustavo</button>
     </div>
-    <div id="pnab-cycle-1" role="tabpanel"><section class="panel pnab-report" aria-labelledby="pnab-title">
-      <h2 id="pnab-title">Acompanhamento da PNAB · Ciclo 1</h2>
-      <p class="panel-intro">Dados do quadro de prestação de contas fornecido como referência.</p>
-      <dl class="pnab-summary">
-        <div><dt>Contemplados</dt><dd>302</dd></div>
-        <div><dt>Relatórios entregues</dt><dd>31</dd></div>
-        <div><dt>Sem relatório</dt><dd>271</dd></div>
-      </dl>
-      <ul class="pnab-dates">
-        <li>Prazo final de execução dos projetos <strong><time datetime="2025-12-31">31/12/2025</time></strong></li>
-        <li>Prazo final de entrega do Relatório de Objeto da Execução Cultural <strong><time datetime="2026-06-01">01/06/2026</time></strong></li>
-      </ul>
-      <div class="pnab-table-wrap" tabindex="0" role="region" aria-label="Prestação de contas por edital">
-        <table>
-          <caption>Prestação de contas por edital</caption>
-          <thead><tr><th scope="col">Edital</th><th scope="col">Contemplados</th><th scope="col">Relatórios entregues</th><th scope="col">Sem relatório</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">002/2024 – Edital Macro (Produção, Capacitação e Bolsas)</th><td>172</td><td>7</td><td>165</td></tr>
-            <tr><th scope="row">003/2024 – LGBTQIAPN+</th><td>16</td><td>6</td><td>10</td></tr>
-            <tr><th scope="row">004/2024 – Hip-Hop</th><td>24</td><td>3</td><td>21</td></tr>
-            <tr><th scope="row">006/2024 – Projetos Continuados de Pontos de Cultura</th><td>7</td><td>2</td><td>5</td></tr>
-            <tr><th scope="row">007/2024 – Subsídios e Manutenção de Ambientes Culturais</th><td>31</td><td>6</td><td>25</td></tr>
-            <tr><th scope="row">008/2024 – Áreas Periféricas, Ribeirinhas e Povos Tradicionais</th><td>42</td><td>6</td><td>36</td></tr>
-            <tr><th scope="row">009/2024 – Festivais Culturais</th><td>10</td><td>1</td><td>9</td></tr>
-          </tbody>
-          <tfoot><tr><th scope="row">Total geral</th><td>302</td><td>31</td><td>271</td></tr></tfoot>
-        </table>
-      </div>
-      <a class="pnab-form-link" href="#account-form">Ir para o formulário de prestação de contas</a>
-    </section></div>
+    <section class="panel cycle-panel" id="cycle-picker">
+      <h2>Selecione o edital</h2>
+      <p class="panel-intro">Escolha uma das opções acima para visualizar os editais disponíveis.</p>
+    </section>
     <section class="panel cycle-panel page-hidden" id="pnab-cycle-2" aria-labelledby="cycle-2-title">
       <h2 id="cycle-2-title">Editais da PNAB · Ciclo 2</h2>
       <p class="panel-intro">Selecione um edital para abrir a publicação oficial.</p>
@@ -184,7 +158,7 @@
   </main>
   <button class="assist" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.5"/><path d="M5 8h14M12 8v4m0 0-4 8m4-8 4 8M8 8l1 5m7-5-1 5"/></svg></button>
   <script>
-    document.querySelectorAll('.cycle-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.cycle-tab').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});document.querySelectorAll('[id^="pnab-cycle-"]').forEach(panel=>panel.classList.toggle('page-hidden',panel.id!=='pnab-cycle-'+tab.dataset.cycle))}));
+    document.querySelectorAll('.cycle-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.cycle-tab').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});document.getElementById('cycle-picker').classList.add('page-hidden');document.querySelectorAll('[id^="pnab-cycle-"]').forEach(panel=>panel.classList.toggle('page-hidden',panel.id!=='pnab-cycle-'+tab.dataset.cycle))}));
     const dashboard=document.getElementById('dashboard');
     const accountPage=document.getElementById('prestacao-page');
     const accountForm=document.getElementById('account-form');
