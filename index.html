@@ -84,6 +84,7 @@
         <div class="cycle-switch" role="tablist" aria-label="Ciclo PNAB">
       <button type="button" role="tab" aria-selected="true" class="cycle-tab active" data-cycle="1">PNAB Ciclo 1</button>
       <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle="2">PNAB Ciclo 2</button>
+      <button type="button" role="tab" aria-selected="false" class="cycle-tab" data-cycle="3">Lei Paulo Gustavo</button>
     </div>
     <div id="pnab-cycle-1" role="tabpanel"><section class="panel pnab-report" aria-labelledby="pnab-title">
       <h2 id="pnab-title">Acompanhamento da PNAB · Ciclo 1</h2>
@@ -135,6 +136,14 @@
         <div class="cycle-edital cycle-edital-no-link"><span class="cycle-number">EDITAL 014/2026</span><span class="cycle-name">CONVOCAÇÃO DE ESPAÇOS CULTURAIS PARA RECEBIMENTO DE SUBSÍDIO E MANUTENÇÃO CULTURAL</span><span class="cycle-pending">Link não informado</span></div>
       </div>
     </section>
+    <section class="panel cycle-panel page-hidden" id="pnab-cycle-3" aria-labelledby="cycle-3-title">
+      <h2 id="cycle-3-title">Lei Paulo Gustavo</h2>
+      <p class="panel-intro">Editais Manaus Identidade Cultural.</p>
+      <div class="cycle-edital-list">
+        <div class="cycle-edital cycle-edital-no-link"><span class="cycle-number">AUDIOVISUAL</span><span class="cycle-name">Manaus Identidade Cultural – Audiovisual</span><span class="cycle-pending">Link não informado</span></div>
+        <div class="cycle-edital cycle-edital-no-link"><span class="cycle-number">DEMAIS LINGUAGENS</span><span class="cycle-name">Manaus Identidade Cultural – Demais Linguagens</span><span class="cycle-pending">Link não informado</span></div>
+      </div>
+    </section>
     <div id="account-feedback" class="feedback" role="status"></div>
     <form id="account-form">
       <div class="form-layout">
@@ -175,7 +184,7 @@
   </main>
   <button class="assist" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.5"/><path d="M5 8h14M12 8v4m0 0-4 8m4-8 4 8M8 8l1 5m7-5-1 5"/></svg></button>
   <script>
-    document.querySelectorAll('.cycle-tab').forEach(tab=>tab.addEventListener('click',()=>{const second=tab.dataset.cycle==='2';document.querySelectorAll('.cycle-tab').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});document.getElementById('pnab-cycle-1').classList.toggle('page-hidden',second);document.getElementById('pnab-cycle-2').classList.toggle('page-hidden',!second)}));
+    document.querySelectorAll('.cycle-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.cycle-tab').forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});document.querySelectorAll('[id^="pnab-cycle-"]').forEach(panel=>panel.classList.toggle('page-hidden',panel.id!=='pnab-cycle-'+tab.dataset.cycle))}));
     const dashboard=document.getElementById('dashboard');
     const accountPage=document.getElementById('prestacao-page');
     const accountForm=document.getElementById('account-form');
