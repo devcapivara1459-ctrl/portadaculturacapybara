@@ -12,6 +12,8 @@
     .sidebar{position:fixed;top:64px;bottom:0;left:0;width:72px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:17px;z-index:2}.nav{display:grid;gap:14px}.nav a{width:38px;height:34px;display:grid;place-items:center;color:#9aa4b4;border-radius:7px;text-decoration:none;transition:.18s}.nav a:hover,.nav a.active{color:var(--green);background:#f4f8f4}.nav svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.collapse{margin-top:auto;border-top:1px solid #f0f1f3;width:100%;height:63px;display:grid;place-items:center;color:#64748b}
     main{margin-left:72px;padding:96px 32px 60px;min-height:100vh}.content{max-width:1216px;margin:0 auto}.welcome{height:156px;border-radius:16px;background:linear-gradient(105deg,#123f16,#174b1b);color:white;padding:29px 32px;position:relative;overflow:hidden;display:flex;align-items:center}.welcome:before,.welcome:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.045)}.welcome:before{width:210px;height:210px;right:-42px;top:-39px}.welcome:after{width:142px;height:142px;right:-17px;top:60px;background:rgba(255,255,255,.055)}.welcome h1{font-size:30px;line-height:1.25;margin:0 0 7px;font-weight:750;letter-spacing:-.5px}.welcome p{font-size:15px;line-height:1.6;margin:0;max-width:570px;color:#f4f7f3}.wave{font-size:25px;margin-left:13px;vertical-align:2px}.section-title{display:flex;align-items:center;gap:9px;margin:34px 0 26px;font-size:16px;font-weight:650}.section-title:before{content:"";height:20px;width:4px;border-radius:3px;background:var(--green)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.card{height:209px;background:#fff;border:1px solid #dfe3e9;border-radius:13px;box-shadow:0 2px 3px rgba(20,31,50,.06);padding:24px;display:block;color:inherit;text-decoration:none;transition:transform .16s,box-shadow .16s,border-color .16s}.card:hover{transform:translateY(-3px);box-shadow:0 9px 22px rgba(20,31,50,.09);border-color:#cad3dc}.iconbox{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px}.iconbox svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}.icon-green{color:#14521e;background:#f1faf1}.icon-blue{color:#2863ea;background:#dceaff}.icon-purple{color:#8735ec;background:#f2e7ff}.icon-mint{color:#079968;background:#d5f9e9}.card h2{font-size:14px;font-weight:600;margin:0 0 4px}.card p{margin:0;color:#53647c;font-size:12px;line-height:1.75;max-width:230px}.assist{position:fixed;right:9px;top:48%;width:40px;height:40px;border-radius:10px;background:#4285f4;color:white;display:grid;place-items:center;box-shadow:0 2px 8px #b9c8dc}.assist svg{width:22px;height:22px;stroke:white;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .notice{display:none;margin:18px 0 0;padding:13px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;color:#42526b}.notice.show{display:block}
+
+    .page-hidden{display:none!important}.page-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.back-btn,.primary-btn,.secondary-btn{border:0;border-radius:8px;padding:10px 15px;font:600 13px inherit;cursor:pointer}.back-btn,.secondary-btn{background:#fff;border:1px solid var(--line);color:#334155}.primary-btn{background:var(--green);color:white}.primary-btn:hover{background:#1c5725}.page-title{margin:0;font-size:26px;letter-spacing:-.4px}.page-subtitle{color:#64748b;margin:5px 0 0}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:650;background:#fff7e6;color:#9a6700}.status-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#e5a300}.status-pill.sent{background:#e9f8ef;color:#16703b}.status-pill.sent:before{background:#169447}.form-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 2px 3px rgba(20,31,50,.04);margin-bottom:18px}.panel h2{font-size:16px;margin:0 0 5px}.panel-intro{font-size:12px;color:#64748b;margin:0 0 19px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label,.doc-title{font-size:12px;font-weight:650;color:#334155}.field input,.field select,.field textarea{width:100%;border:1px solid #d8dee7;border-radius:7px;background:#fff;padding:10px 11px;font:13px inherit;color:#172033}.field textarea{min-height:96px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #dcebdc;border-color:#66936c}.doc-list{display:grid;gap:11px}.doc-row{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid #e7ebf0;border-radius:8px}.doc-row input[type=checkbox]{margin:2px 0;accent-color:var(--green)}.doc-row label{cursor:pointer}.doc-row small{display:block;color:#64748b;font-size:11px;margin-top:2px}.doc-row input[type=file]{grid-column:2;font-size:11px;color:#64748b;max-width:100%}.doc-name{font-size:11px;color:#23804b}.summary-list{display:grid;gap:12px}.summary-item{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#64748b}.summary-item strong{color:#243248}.help-box{padding:13px;border-radius:8px;background:#f4f8f4;color:#45614a;font-size:12px;line-height:1.6}.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.feedback{display:none;padding:12px 14px;border-radius:8px;margin:0 0 16px;font-size:13px}.feedback.show{display:block;background:#edf8f0;color:#176b38;border:1px solid #c6e8d0}.feedback.error{background:#fff2f0;color:#a33b2d;border-color:#f2cbc5}@media(max-width:780px){.form-layout{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.form-actions{flex-wrap:wrap}}
     @media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.content{max-width:760px}}
     @media(max-width:600px){.topbar{height:58px;padding-right:14px}.brand{height:58px}.account{font-size:11px;gap:8px}.avatar{width:30px;height:30px}.sidebar{top:58px;width:56px}.nav a{width:36px}main{margin-left:56px;padding:78px 16px 36px}.welcome{height:auto;min-height:145px;padding:24px 22px}.welcome h1{font-size:24px}.welcome p{font-size:13px}.cards{grid-template-columns:1fr;gap:14px}.card{height:auto;min-height:178px;padding:20px}.iconbox{margin-bottom:13px}.section-title{margin:26px 0 18px}.assist{right:8px;top:auto;bottom:20px}}
   </style>
@@ -29,11 +31,12 @@
       <a href="#novo" aria-label="Novo edital" title="Novo edital"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l5 5V21H6z"/><path d="M14 3.5V9h5M12 12v6M9 15h6"/></svg></a>
       <a href="#metricas" aria-label="Métricas" title="Métricas"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 9h7M8.5 13h7M8.5 17h4"/></svg></a>
       <a href="#coordenadores" aria-label="Coordenadores" title="Coordenadores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1.8a5.5 5.5 0 0 1 11 0V20zM16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 14a4.5 4.5 0 0 1 3 4.2V20"/></svg></a>
+      <a href="#prestacao" aria-label="Prestação de contas" title="Prestação de contas"><svg viewBox="0 0 24 24"><path d="M6 3.5h12a2 2 0 0 1 2 2V21H4V5.5a2 2 0 0 1 2-2z"/><path d="M8 8h8M8 12h8M8 16h5M9 2v3M15 2v3"/></svg></a>
     </nav>
     <div class="collapse"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></div>
   </aside>
   <main id="inicio">
-    <div class="content">
+    <div class="content" id="dashboard">
       <section class="welcome"><div><h1>Olá, Paulo! <span class="wave">👋</span></h1><p>Bem-vindo ao seu painel. Gerencie seus editais, inscrições e coordenadores em um só lugar.</p></div></section>
       <div class="section-title">Gestão</div>
       <section class="cards" aria-label="Acessos de gestão">
@@ -41,13 +44,71 @@
         <a class="card" href="#inscricoes"><div class="iconbox icon-blue"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 9h7M8.5 13h7M8.5 17h4"/></svg></div><h2>Minhas Inscrições</h2><p>Acesse as suas inscrições em editais</p></a>
         <a class="card" href="#coordenadores"><div class="iconbox icon-purple"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1.8a5.5 5.5 0 0 1 11 0V20zM16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 14a4.5 4.5 0 0 1 3 4.2V20"/></svg></div><h2>Gerenciar Coordenadores</h2><p>Adicione e gerencie coordenadores que podem acessar seus editais</p></a>
         <a class="card" href="#metricas"><div class="iconbox icon-mint"><svg viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-4M13 16V7M18 16v-7"/></svg></div><h2>Métricas</h2><p>Visualize estatísticas de inscrições, gênero, etnia e cotas dos seus editais</p></a>
+        <a class="card" href="#prestacao"><div class="iconbox icon-green"><svg viewBox="0 0 24 24"><path d="M6 3.5h12a2 2 0 0 1 2 2V21H4V5.5a2 2 0 0 1 2-2z"/><path d="M8 8h8M8 12h8M8 16h5M9 2v3M15 2v3"/></svg></div><h2>Prestação de Contas</h2><p>Organize documentos, preencha informações e acompanhe a prestação de contas</p></a>
       </section>
       <div class="notice" id="notice" role="status"></div>
     </div>
+  <div class="content page-hidden" id="prestacao-page">
+    <div class="page-head">
+      <div><h1 class="page-title">Prestação de Contas</h1><p class="page-subtitle">Preencha os dados e reúna os documentos para análise.</p></div>
+      <div><span class="status-pill" id="account-status">Rascunho</span></div>
+    </div>
+    <div id="account-feedback" class="feedback" role="status"></div>
+    <form id="account-form">
+      <div class="form-layout">
+        <div>
+          <section class="panel">
+            <h2>Identificação da prestação</h2><p class="panel-intro">Informe o edital e o período correspondente à execução do projeto.</p>
+            <div class="field-grid">
+              <div class="field full"><label for="account-edital">Edital</label><select id="account-edital" required><option value="">Selecione o edital</option><option>Edital PNAB – Ciclo 1</option><option>Edital PNAB – Ciclo 2</option><option>Edital Municipal de Cultura</option><option>Outro edital</option></select></div>
+              <div class="field"><label for="period-start">Início da execução</label><input id="period-start" type="date" required></div>
+              <div class="field"><label for="period-end">Fim da execução</label><input id="period-end" type="date" required></div>
+              <div class="field full"><label for="project-name">Nome do projeto</label><input id="project-name" type="text" placeholder="Ex.: Cultura e memória no bairro" required></div>
+              <div class="field full"><label for="account-description">Resumo da execução</label><textarea id="account-description" placeholder="Descreva brevemente as atividades realizadas e os resultados alcançados." required></textarea></div>
+            </div>
+          </section>
+          <section class="panel">
+            <h2>Documentos comprobatórios</h2><p class="panel-intro">Marque os documentos organizados e anexe os arquivos correspondentes. Os anexos ficam apenas nesta sessão de demonstração.</p>
+            <div class="doc-list">
+              <div class="doc-row"><input id="doc-relatorio-check" type="checkbox"><label for="doc-relatorio-check"><span class="doc-title">Relatório de execução do objeto</span><small>Relato das ações, metas cumpridas e resultados.</small></label><input id="doc-relatorio-file" type="file" accept=".pdf,.doc,.docx"></div>
+              <div class="doc-row"><input id="doc-divulgacao-check" type="checkbox"><label for="doc-divulgacao-check"><span class="doc-title">Registros e materiais de divulgação</span><small>Fotos, links, cartazes ou publicações das atividades.</small></label><input id="doc-divulgacao-file" type="file" multiple accept="image/*,.pdf"></div>
+              <div class="doc-row"><input id="doc-financeiro-check" type="checkbox"><label for="doc-financeiro-check"><span class="doc-title">Comprovantes de despesas</span><small>Notas fiscais, recibos e documentos de pagamento.</small></label><input id="doc-financeiro-file" type="file" multiple accept="image/*,.pdf"></div>
+              <div class="doc-row"><input id="doc-extrato-check" type="checkbox"><label for="doc-extrato-check"><span class="doc-title">Extrato da conta específica</span><small>Extrato bancário do período de execução.</small></label><input id="doc-extrato-file" type="file" accept="image/*,.pdf"></div>
+              <div class="doc-row"><input id="doc-declaracao-check" type="checkbox"><label for="doc-declaracao-check"><span class="doc-title">Declaração de realização das atividades</span><small>Declaração assinada pelo responsável do projeto.</small></label><input id="doc-declaracao-file" type="file" accept=".pdf,.doc,.docx"></div>
+            </div>
+          </section>
+        </div>
+        <aside>
+          <section class="panel">
+            <h2>Resumo</h2><p class="panel-intro">Acompanhe o preenchimento antes de enviar.</p>
+            <div class="summary-list"><div class="summary-item"><span>Documentos marcados</span><strong id="docs-count">0 de 5</strong></div><div class="summary-item"><span>Situação</span><strong id="summary-status">Rascunho</strong></div></div>
+            <hr style="border:0;border-top:1px solid #edf0f3;margin:16px 0">
+            <div class="help-box">Confira as regras e a lista oficial de documentos do edital antes do envio. Esta tela é uma demonstração e ainda não transmite arquivos ao órgão.</div>
+            <div class="form-actions" style="flex-direction:column"><button class="secondary-btn" type="button" id="save-draft">Salvar rascunho</button><button class="primary-btn" type="submit">Enviar para análise</button></div>
+          </section>
+        </aside>
+      </div>
+    </form>
+  </div>
   </main>
   <button class="assist" aria-label="Acessibilidade" title="Acessibilidade"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.5"/><path d="M5 8h14M12 8v4m0 0-4 8m4-8 4 8M8 8l1 5m7-5-1 5"/></svg></button>
   <script>
-    document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const label=link.querySelector('h2')?.textContent||link.getAttribute('aria-label')||'Seção';const notice=document.getElementById('notice');notice.textContent=`Área “${label}” selecionada. Esta réplica representa a navegação visual do painel.`;notice.classList.add('show');document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));if(link.closest('.nav'))link.classList.add('active')}));
+    const dashboard=document.getElementById('dashboard');
+    const accountPage=document.getElementById('prestacao-page');
+    const accountForm=document.getElementById('account-form');
+    const feedback=document.getElementById('account-feedback');
+    const storageKey='portadacultura-prestacao-demo';
+    function openAccount(){dashboard.classList.add('page-hidden');accountPage.classList.remove('page-hidden');document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#prestacao'));restoreDraft();window.scrollTo({top:0,behavior:'smooth'})}
+    function openDashboard(){accountPage.classList.add('page-hidden');dashboard.classList.remove('page-hidden');document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#inicio'));window.scrollTo({top:0,behavior:'smooth'})}
+    function showFeedback(message,error=false){feedback.textContent=message;feedback.className='feedback show'+(error?' error':'')}
+    function updateCount(){const count=document.querySelectorAll('.doc-row input[type=checkbox]:checked').length;document.getElementById('docs-count').textContent=count+' de 5'}
+    function formData(){const data={};accountForm.querySelectorAll('input:not([type=file]),select,textarea').forEach(el=>{data[el.id]=el.type==='checkbox'?el.checked:el.value});return data}
+    function saveDraft(show=true){localStorage.setItem(storageKey,JSON.stringify(formData()));document.getElementById('account-status').textContent='Rascunho salvo';document.getElementById('summary-status').textContent='Rascunho salvo';if(show)showFeedback('Rascunho salvo neste navegador. Os arquivos selecionados não ficam armazenados.')}
+    function restoreDraft(){try{const data=JSON.parse(localStorage.getItem(storageKey)||'{}');Object.entries(data).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.type==='checkbox'?el.checked=!!value:el.value=value});updateCount()}catch{}}
+    document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();if(link.getAttribute('href')==='#prestacao'){openAccount();return}if(link.getAttribute('href')==='#inicio'){openDashboard();return}const notice=document.getElementById('notice');notice.textContent='Área “'+(link.querySelector('h2')?.textContent||link.getAttribute('aria-label')||'Seção')+'” selecionada. Esta réplica representa a navegação visual do painel.';notice.classList.add('show');document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));if(link.closest('.nav'))link.classList.add('active')}));
+    document.querySelectorAll('.doc-row input[type=checkbox]').forEach(el=>el.addEventListener('change',updateCount));
+    document.getElementById('save-draft').addEventListener('click',()=>saveDraft());
+    accountForm.addEventListener('submit',event=>{event.preventDefault();if(!accountForm.reportValidity())return;saveDraft(false);document.getElementById('account-status').textContent='Enviado para análise';document.getElementById('account-status').classList.add('sent');document.getElementById('summary-status').textContent='Enviado';showFeedback('Prestação registrada como enviada neste protótipo. A integração para protocolo e transmissão de arquivos ainda precisa ser conectada.');});
   </script>
 </body>
 </html>
